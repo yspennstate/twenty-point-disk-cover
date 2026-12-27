@@ -1,0 +1,604 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Exact covering of twenty planar points by open unit disks}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every set of at most twenty points in the plane admits an exact cover by
+open unit disks. Start with a randomly translated and rotated triangular
+lattice of centers. A gap or a double coverage at one point can often be
+corrected by moving a single center. We bound the probability that such a
+move spoils the coverage at a second point. For nearby points an angular
+restriction cancels the Jacobian of a change of variables. Near tangency,
+the bounds for the two kinds of move peak at different separations.
+Estimating their sum at a common separation gives the result.
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+
+Bundo and Nakai~\cite[Section~5]{BN} write,
+\begin{quote}
+\lq\lq Substantial gaps remain between the bounds, and the exact values of $\sigma$ and $\widehat\sigma$ are open.\rq\rq
+\end{quote}
+\leavevmode\phantomsection\label{def:d1}Here $\sigma$ concerns disjoint disks, while $\widehat\sigma$ concerns exact coverage at the given points. We improve the lower bound for the latter.
+
+\leavevmode\phantomsection\label{def:d2}Write $D(c)=\{x\in\R^2:\abs{x-c}<1\}$, where $\abs{\cdot}$ is Euclidean
+length. A family of such disks covers a set \emph{exactly} if each point
+of the set lies in precisely one member. Intersections away from the set
+are unrestricted.
+
+\begin{theorem}\label{main}
+\leavevmode\phantomsection\label{def:d3}Every set $P$ of at most twenty distinct points in $\R^2$ admits a
+finite exact cover by open unit disks.
+\end{theorem}
+
+Chun, Kipp and Roch \cite{CKR} give a guarantee of seventeen points and
+introduce generalized boundary points. Bundo and Nakai \cite{BN} give
+a guarantee of eighteen and an obstruction of size $138$.
+Thus the largest guaranteed cardinality $\widehat\sigma$ satisfies
+$20\le\widehat\sigma\le137$ by Theorem~\ref{main} and \cite{BN}.
+
+Both earlier lower bounds use triangular lattices with overlaps.
+We use the four marked points of \cite[Section 4.2]{BN} and allow a
+radial displacement of one lattice center. We count the ordered pairs in which a move correcting the first point creates a defect at the second. Separate estimates for the
+two kinds of displacement suffice for nineteen points. A joint estimate
+gives twenty.
+
+\leavevmode\phantomsection\label{def:d4}Call a point $p\in P$ \emph{isolatable} if $P\cap D(c)=\{p\}$ for some
+$c$. This is the generalized boundary condition of \cite{CKR}.
+\leavevmode\phantomsection\label{def:d5}Mark any subset of the isolatable points of $P$ and call the unmarked points
+ordinary. A family that covers all ordinary points exactly once and all
+marked points at most once can be completed by adding one disk for
+each missed point. We use this observation with just four points marked
+as isolatable, treating all others as ordinary.
+
+\section{Reduction to four marked points}\label{sec:s1948}
+\begin{lemma}[Chun, Kipp and Roch {\cite[Lemma 2.5]{CKR}}]\label{few}
+A finite noncollinear set with at most three isolatable points admits an
+exact cover.
+\end{lemma}
+
+\begin{proof}
+In the proofs of Lemmas 2.6 and 2.7 of arXiv:2401.15821v1, the
+displayed suprema defining $t_{\max}$ and $t'_{\max}$ are infinite since
+all sufficiently high translates of the bounded regions miss a finite
+set. The following argument uses paths of centers.
+
+Every point of the set on a supporting line is isolatable. A center
+one unit along an outward normal has distance
+strictly greater than one from all other points, so a small displacement
+back toward the point suffices. Hence the hull is a triangle, and only
+its vertices are isolatable. If there is no other point, singleton disks
+suffice. \phantomsection\label{def:d6}Otherwise fix a point $p$ of the set in the interior of the triangle.
+
+A center in $D(p)$ strictly outside the three closed unit disks about the
+vertices cannot be joined to infinity while staying strictly outside
+them. Indeed, a path from far away to such a center can be taken polygonal
+and perturbed within the open complement to avoid the finitely many
+intersections of the unit circles about the points of the set. The
+endpoint may also be perturbed within $D(p)$. \phantomsection\label{def:d7}Write $c(t)$ for this
+path and let $\tau$ be the infimum of the times at which $c(t)$
+is in some $D(q)$ with $q\in P$. The starting point is outside all
+closed disks, so $c(\tau)$ lies on just one circle and strictly outside
+all other closed disks. At times arbitrarily close to $\tau$ the path
+therefore enters just one disk, that of a nonvertex. This would isolate
+that point.
+
+If a side has length greater than two, the two corresponding closed disks
+are disjoint. Each of the three closed disks cuts the unit circle about
+$p$ in an arc of length less than $\pi$, possibly empty. The complement
+of the third arc is connected and has length greater than $\pi$, so the
+two disjoint arcs cannot cover it. Moving an uncovered circle point
+slightly toward $p$ gives a center in $D(p)$ strictly outside all three
+disks. It has a path to infinity as follows. Enlarge the three radii
+equally by a sufficiently small amount to preserve the strict separation
+from all three disks and the disjointness of the first two disks.
+Follow the ray from the chosen center away from the third vertex.
+On meeting either of the first two enlarged
+disks, follow its boundary in a direction of nondecreasing distance
+from the third vertex until this distance is maximal on the disk,
+then resume radially.
+Each detour ends at the maximum radial distance of that disk, so there
+are at most two detours. This contradicts the preceding paragraph.
+
+Suppose all sides have length at most two. If the triangle fits in a
+closed unit disk, its interior is in the corresponding open disk.
+Add singleton disks for the missed vertices. \phantomsection\label{def:d8}Otherwise the triangle
+is acute (the disk on the longest side as diameter suffices for a
+nonacute triangle) with circumradius $R>1$. Put its circumcenter at
+the origin and denote the vertices by $v_1,v_2,v_3$. \phantomsection\label{def:d9}Its orthocenter
+$H=v_1+v_2+v_3$ lies inside it. Relabel so that $p$ belongs to the
+closed triangle $Hv_1v_2$. \phantomsection\label{def:d10}Write $n$ for the outward unit normal to
+$v_1v_2$ and $m=n\cdot v_1=n\cdot v_2>0$.
+The closed disk of center $2mn=v_1+v_2$ and radius $R$ contains
+$H,v_1,v_2$ on its boundary, hence contains $p$.
+\leavevmode\phantomsection\label{def:d11}Put $s=m+\sqrt{1-\abs{v_1-v_2}^2/4}$. Then $s<2m$ since
+$m^2=R^2-\abs{v_1-v_2}^2/4$. The center $sn$ has unit distance
+from both endpoints, and
+\[
+ \abs{p-sn}^2-1=\abs p^2-R^2+2s(m-n\cdot p)
+ <\abs{p-2mn}^2-R^2\le0 .
+\]
+Here $m-n\cdot p>0$. Along the ray $tn$ for $t>s$, the distances
+to both endpoints exceed one and the third vertex is farther still
+because $n\cdot v_3<m$. Taking $t$ just above $s$ contradicts the
+path condition again.
+\end{proof}
+
+Collinear sets have singleton disks by the supporting-line argument.
+It suffices to treat sets of nineteen and twenty points, since an exact
+cover of a superset also covers any subset exactly. \phantomsection\label{def:d12}From now on fix four
+distinct isolatable points of $P$ as marked and write $k\in\{15,16\}$
+for the number of ordinary points.
+
+\section{One repair and its cost}\label{sec:s6133}
+
+\leavevmode\phantomsection\label{def:d13}Set
+\[
+ h=3/100,\qquad a=1-h,\qquad b=1+h,\qquad A=2\sqrt3\,a^2 .
+\]
+\leavevmode\phantomsection\label{def:d14}The lattice $\Lambda$ generated by $(2a,0)$ and $(a,\sqrt3\,a)$ has
+fundamental area $A$. \phantomsection\label{def:d15}Let $L=R_\theta(\Lambda+V)$ where $R_\theta$ is
+rotation through a uniform angle in $[0,2\pi)$ and $V$ is independently
+uniform in a fundamental parallelogram. Put a disk at each center of $L$.
+At most two centers lie within distance $b$ of any point. Indeed, among
+three vectors of lengths at most $b$ two make an angle at most
+$2\pi/3$, giving a separation at most $\sqrt3 b<2a$ (a zero vector
+also gives the bound).
+
+\leavevmode\phantomsection\label{def:d16}A \emph{defect} is an ordinary point in a gap or any point in two disks.
+Let $M$ count defects. An attempt is available at every double coverage
+and at every ordinary gap whose nearest center is at distance at most $b$.
+Let $T$ count these attempts. Each attempt is considered separately in
+the original arrangement. \phantomsection\label{def:d17}For its point $p$ choose the nearest center
+in the gap case and the farther covering center in the double case.
+Write this center $c=p+zu$ with $\abs u=1$. In the gap case $1<z\le b$.
+In the double case $a\le z<1$ by separation.
+\begin{itemize}
+\item \phantomsection\label{def:d18}For a gap replace $c$ by $p+(1-\varepsilon)u$ for sufficiently
+small $\varepsilon>0$.
+\item For a double coverage replace $c$ by $p+u$. The open disk there
+misses $p$, leaving the nearer disk to cover it.
+\end{itemize}
+\leavevmode\phantomsection\label{def:d19}A \emph{blocker} is a previously nondefective point $q\ne p$ made
+defective by this attempt. Let $B$ count ordered pairs $(p,q)$ of
+attempted points and their blockers.
+
+We disregard null events in the random placement. Initial incidences
+at distance exactly one and ties for the nearest center lie on circles
+and bisectors for fixed orientation. Also $\abs{q-p-u}=1$ limits $u$
+to at most two directions for distinct $p,q$. These exclusions form
+a countable union of null sets over lattice labels. Thus the limiting
+center $p+u$ determines all memberships other than that of $p$ even
+in the gap case, by finiteness of $P$. Indeed, choose $\varepsilon$
+less than $0.01$
+and less than every positive value of
+$\big|\abs{q-p-u}-1\big|$ for $q\in P\setminus\{p\}$.
+The displaced center remains distinct from the other centers.
+
+\begin{lemma}\label{charge}
+If there is no exact cover then $2M-T+B\ge2$ almost surely.
+\end{lemma}
+\begin{proof}
+When $M=0$, discard the disks missing $P$ and complete the cover at
+the marked points. If $M=1$ and there is an unblocked attempt, it
+removes the sole defect and the same completion works. In either case
+at most $k+4$ disks meeting $P$ remain. Thus in the absence of an exact
+cover, $M=1$ implies $T=0$ or $B\ge1$. Both give the claimed bound.
+For $M\ge2$ use $T\le M$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:d20}For any nonnegative measurable function $f$ of a center and the lattice
+orientation, tiling the plane by the translates of the fundamental
+parallelogram gives
+\begin{equation}\label{tile}
+ \E\sum_{c\in L} f(c,\theta)
+ =\frac1A\int_{\R^2}\frac1{2\pi}\int_0^{2\pi}
+ f(c,\theta)\,d\theta\,dc.
+\end{equation}
+Here the lattice at the specified center is $c+R_\theta\Lambda$.
+The identity follows by integration in $V$ for fixed $\theta$ and
+Tonelli's theorem. Our functions have bounded spatial support.
+In particular, in this integral a fixed center leaves the six neighbor
+directions uniform modulo $\pi/3$.
+
+\leavevmode\phantomsection\label{def:d21}For $a\le z\le b$ define $\gamma(z)=\arccos(a/z)$.
+Up to ties, a center at distance $z$ from $p$ has a closer neighbor precisely when
+a neighbor direction lies within $\gamma(z)$ of the direction to $p$,
+by the cosine law. Only the six neighbors at distance $2a$ matter
+since $2\sqrt3\,a>2b$. \phantomsection\label{def:d37}Indeed the squared lengths in units of
+$(2a)^2$ are $i^2+ij+j^2$ for integers $i,j$, with six representations
+of one and none of two (reduce modulo three). The fraction of orientations is
+$6\gamma(z)/\pi$
+since $\gamma(b)<\pi/6$. Below $a$ the center is necessarily nearest.
+\leavevmode\phantomsection\label{def:d22}Consequently the probability of nearest distance at most $r\in[a,b]$
+is $F(r)/A$, where
+\[
+ F(r)=\pi r^2-12\int_a^r z\gamma(z)\,dz
+ =\pi r^2-6\big(r^2\gamma(r)-a\sqrt{r^2-a^2}\big).
+\]
+The mean multiplicity is $\pi/A$ by \eqref{tile}. \phantomsection\label{def:d23}Write $Q,O,W$ for
+the probabilities of a gap, a double coverage, and a gap of nearest
+distance at most $b$, respectively. Thus
+\begin{equation}\label{probs}
+ Q=1-F(1)/A,\qquad O=(\pi-F(1))/A,\qquad W=(F(b)-F(1))/A .
+\end{equation}
+In particular $\E M=kQ+(k+4)O$ and $\E T=kW+(k+4)O$.
+At an ordinary point a center at distance $1<z<b$ is chosen for a
+gap precisely when no neighbor is closer. A center at $a<z<1$ is
+chosen for double coverage precisely when a neighbor is closer.
+\leavevmode\phantomsection\label{def:d24}Multiplying the respective orientation fractions by $2\pi z/A$
+in \eqref{tile} gives the unconditional densities
+\begin{equation}\label{dens}
+ w_G(z)=\frac{2\pi z}A\Big(1-\frac{6\gamma(z)}\pi\Big)
+ \quad(1<z<b),\qquad
+ w_O(z)=\frac{12z\gamma(z)}A\quad(a<z<1).
+\end{equation}
+For a marked point only the second density occurs.
+
+\section{Bounding the probability of a blocker}\label{sec:s11071}
+
+\leavevmode\phantomsection\label{def:d25}Fix distinct $p,q$ and write $d=\abs{p-q}$. A blocker must change its
+membership in the moved disk. \phantomsection\label{def:d26}If $\beta$ is the angle between $u$ and
+$q-p$, membership before the move is equivalent to
+\[
+ \cos\beta>C_z,\qquad C_z=\frac{d^2+z^2-1}{2dz},\qquad
+ C_z-C_1=\frac{(z-1)(1+z-d^2)}{2dz}.
+\]
+The limiting membership after the move uses $C_1=d/2$.
+We first treat small $d$, where a change in membership alone is too
+weak a test.
+
+\begin{lemma}\label{short}
+For $0<d\le6/5$ the probability that $q$ blocks an attempt at $p$
+of a specified type is at most $h^2/A$.
+\end{lemma}
+\begin{proof}
+Since $d^2<1+a$, a gap attempt can only gain $q$, and a double-coverage
+attempt can only lose $q$. \phantomsection\label{def:d27}Write $x=\abs{q-c}$.
+In the first case $1\le x\le z$ by the triangle inequality, and to
+block the move $q$ must already belong to another disk.
+In the second case $z\le x\le1$, and $q$ must belong to no other disk.
+For either case $x\in[a,b]$, so again only the six neighbors need be
+considered.
+
+A blocking pair therefore has different nearest centers. In the gap
+case $c$ is nearest to $p$ while another center is closer to $q$.
+In the double case $c$ is nearest to $q$ while another center is
+closer to $p$.
+\leavevmode\phantomsection\label{def:d28}On the circle of orientations of circumference $\pi/3$, let $I$ be the arc
+centered at the direction $cp$ of half-width $\gamma(z)$, and $J$ the
+arc centered at $cq$ of half-width $\gamma(x)$, modulo $\pi/3$.
+These are exactly the orientations for which a neighbor is closer
+than $c$ to $p$ and to $q$, respectively.
+In the gap case a blocker requires $J\setminus I$ with
+$\gamma(x)\le\gamma(z)$. In the double case it requires $I\setminus J$
+with $\gamma(x)\ge\gamma(z)$. \phantomsection\label{def:d29}In both cases the required length is at
+most the distance $\delta\le\pi/6$ between the arc centers on this
+circle. Indeed, reducing to equal widths by inclusion, translating an
+arc by $\delta$ adds length at most $\delta$.
+
+\leavevmode\phantomsection\label{def:d30}Put $\psi=\angle pcq$. The resulting fraction of orientations is bounded by
+\[
+ \frac{3\delta}{\pi}\le\sin\delta\le\sin\psi .
+\]
+The first inequality follows by concavity of sine on $[0,\pi/6]$.
+For the second, $\delta$ is the distance from $\psi$ to the nearest
+multiple of $\pi/3$, so $\delta\le\min(\psi,\pi-\psi)$. On either open half-plane bounded
+by $pq$, the map $c\mapsto(z,x)$ is injective and its absolute Jacobian
+is $\sin\psi$, the determinant in absolute value of the two unit
+gradients. The line has area zero. Thus in \eqref{tile} each half-plane
+contributes at most $1/A$ times the area of $1\le x\le z\le b$ or
+$a\le z\le x\le1$, respectively for the two types. Each triangle has
+area $h^2/2$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:d31}For $d\ge6/5$, define $\alpha(z)=\arccos(\min(1,C_z))$ for
+$a\le z\le b$. Here $C_z>0$. The fraction of directions $u$ changing
+membership at $q$ is $\abs{\alpha(z)-\alpha(1)}/\pi$, since the arcs
+are concentric. By \eqref{tile}, for each direction of $u$ the fraction
+of orientations giving the specified attempt depends only on $z$.
+Thus this fraction of changed directions can be integrated against
+\eqref{dens} without any independence assumption about different points.
+
+\begin{lemma}\label{aperture}
+\leavevmode\phantomsection\label{def:d32}Let $d\ge6/5$, $K=\sqrt{2/(a(1+a))}$ and $e=\max(2-d,0)$.
+For $0\le t,s\le h$,
+\begin{align*}
+ \abs{\alpha(1+t)-\alpha(1)}&\le\sqrt{e+t}-\sqrt e\le\sqrt t,\\
+ \abs{\alpha(1-s)-\alpha(1)}&\le K\big(\sqrt e-\sqrt{\pos{e-s}}\big),
+\end{align*}
+\leavevmode\phantomsection\label{def:d38}where $y_+=\max(y,0)$.
+\end{lemma}
+\begin{proof}
+For $d<1+z$, differentiation gives
+\[
+ 2\sqrt{1+z-d}\,\abs{\alpha'(z)}
+ =\frac{2\abs{d^2-1-z^2}}{z\sqrt{(1+z+d)(d^2-(1-z)^2)}} .
+\]
+All radicands in the denominator are positive since $d\ge6/5>h$.
+If $d^2\le1+z^2$ the right side is bounded by
+\[
+ \frac{2(1+b^2-(6/5)^2)}{a\sqrt{(1+a+6/5)((6/5)^2-h^2)}}<1 .
+\]
+Otherwise it increases with $d$ for fixed $z$. \phantomsection\label{def:d33}Indeed, with
+$v=d^2-(1-z)^2$ it is $(2/z)\sqrt{v/(1+z+d)}(1-2z/v)$, whose last
+two factors are positive and increasing. The limit at $d=1+z$ is
+$\sqrt{2/(z(1+z))}$. This is at most one for $z\ge1$ and at most $K$
+for $z\le1$. For $d\ge1+z$ the aperture is zero. Integrating up to the
+endpoint by continuity, with the integrable singularity
+$1/(2\sqrt{1+z-d})$ on the positive side, proves the second bound
+and gives $\sqrt{\pos{2+t-d}}-\sqrt{\pos{2-d}}$ as a bound in the
+first. This is at most $\sqrt{e+t}-\sqrt e$ since
+$\pos{2+t-d}\le e+t$.
+\end{proof}
+
+\begin{proposition}\label{pair}
+For any ordered pair of distinct points, the probabilities that the
+second blocks a gap attempt or a double-coverage attempt at the first
+are respectively less than $0.00092$ and $0.00044$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{short} suffices up to $6/5$ since $h^2/A<0.00028$.
+For larger $d$, apply Lemma~\ref{aperture}. The gap blocking probability for
+an ordinary first point is at most
+\begin{align}
+ \int_0^h w_G(1+t)\frac{\sqrt t}\pi\,dt
+ &\le \frac{4b h^{3/2}}{3A}
+ \left(1-\frac{6}{\pi}\frac{2\gamma(1)+3\gamma(b)}5\right)
+ <0.00092 .\label{gapbound}
+\end{align}
+Here $1+t\le b$ and $\gamma$ lies above its chord on $[1,b]$, since
+$\gamma'(z)=a/(z\sqrt{z^2-a^2})$ decreases. The gap blocking probability for
+a marked first point is zero.
+
+For double coverage, $\sec v\ge1+v^2/2$ on $[0,\pi/2)$ by two
+differentiations. Hence $\gamma(1-s)\le\sqrt{2(h-s)/a}$. The bound
+from \eqref{dens} is at most
+\[
+ \frac{12K}{A\pi}\sqrt{\frac2a}
+ \int_0^h \sqrt{h-s}\big(\sqrt e-\sqrt{\pos{e-s}}\big)\,ds .
+\]
+For $e\ge h$ the integrand decreases with $e$, so assume $0\le e\le h$.
+\leavevmode\phantomsection\label{def:d34}Write $y=e/h$. After scaling $s=hr$, divide the integral by $2h^2/3$
+to obtain
+\begin{align*}
+ \sqrt y-\frac32\int_0^y\sqrt{1-r}\sqrt{y-r}\,dr
+ &\le \sqrt y-\frac32\int_0^y(1-r)\sqrt{y-r}\,dr\\
+ &=\sqrt y\,(1-y+2y^2/5)\le\frac{3}{5\sqrt2}<\frac{17}{40}.
+\end{align*}
+The derivative on $(0,1)$ has the sign of $(1-y)(1-2y)$.
+Thus the probability of blocking a double-coverage attempt is at most
+\begin{equation}\label{overbound}
+ \frac{8Kh^2}{A\pi}\sqrt{\frac2a}\,\frac{17}{40}<0.00044 .
+\end{equation}
+\end{proof}
+
+\subsection*{Elementary numerical bounds}
+
+Elementary enclosures sufficient for \eqref{probs},
+\eqref{gapbound} and \eqref{overbound} are
+\begin{gather*}
+ 3.1415926 <\pi<3.1415927,\qquad 3.2593732 <A<3.2593733,\\
+ 0.2455655175 <\gamma(1)<0.2455655176,\\
+ 0.3430071080 <\gamma(b)<0.3430071081 .
+\end{gather*}
+The angle bounds follow by comparing cosines at the indicated endpoints
+using the alternating Taylor polynomials of degrees ten and twelve.
+The bounds on $\pi$ follow from
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$ by the tangent addition
+formula and alternating sums through degrees nine and eleven.
+Bounding square roots by squaring consecutive multiples of $10^{-14}$
+gives, by substitution,
+\[
+ 0.05409<Q<0.05410,\quad 0.01795<O<0.01796,\quad
+ 0.02533<W<0.02534 .
+\]
+The right sides before rounding in \eqref{gapbound} and \eqref{overbound}
+are less than $0.0009182$ and $0.0004391$, respectively.
+
+\section{Combining the two kinds of move}\label{sec:s17980}
+
+For nineteen points, Proposition~\ref{pair} already suffices. There are
+$15\cdot18$ possible ordered pairs for a blocked gap attempt and
+$19\cdot18$ for a blocked double-coverage attempt. Thus
+\begin{align*}
+ \E(2M-T+B)
+ &<30(0.05410)+19(0.01796)-15(0.02533)\\
+ &\qquad{}+270(0.00092)+342(0.00044)=1.98317<2 .
+\end{align*}
+Lemma~\ref{charge} gives an exact cover. For twenty points the same
+substitution gives $2.132$. To improve the estimate, keep the
+separation $d$ fixed when summing the two blocking probabilities.
+
+\begin{proposition}\label{joint}
+The expected contributions to $B$, in millionths, satisfy these bounds.
+\[
+\begin{array}{lrr}
+\text{Pair counted} & \text{Number of pairs} & \text{Bound per pair}\\
+\hline
+\text{Two ordinary points, ordered} & k(k-1)&1030\\
+\text{Mixed, unordered} &4k&880\\
+\text{Two marked points, ordered} &12&440
+\end{array}
+\]
+The middle row combines both directions for a pair consisting of
+one ordinary point and one marked point.
+\end{proposition}
+
+\begin{proof}
+For $d\ge6/5$ put $y=e/h$ with $e=(2-d)_+$.
+For $0<t\le h$ we have
+\[
+ \frac{\sqrt{e+t}-\sqrt e}{\sqrt t}
+ =\sqrt{1+e/t}-\sqrt{e/t}\le\sqrt{1+y}-\sqrt y
+\]
+by rationalization. Hence by Lemma~\ref{aperture} the gap bound in
+\eqref{gapbound} improves to $920(\sqrt{1+y}-\sqrt y)$ in millionths.
+\leavevmode\phantomsection\label{def:d35}In the same units the double-coverage bound before maximizing in
+\eqref{overbound} is $C\Phi(y)$, where
+\begin{align*}
+ C&=10^6\frac{8Kh^2}{A\pi}\sqrt{\frac2a}<1040,\\
+ \Phi(y)&=\frac32\int_0^1\sqrt{1-v}\big(\sqrt y-\sqrt{\pos{y-v}}\big)\,dv .
+\end{align*}
+For $y\ge1$ the integrand is nonincreasing in $y$, so
+$\Phi(y)\le\Phi(1)=1/4$. For $0\le y\le1$, the estimate in
+Proposition~\ref{pair} gives
+\[
+ \Phi(y)\le\sqrt y\,(1-y+2y^2/5)\le\sqrt y\,(1-3y/5).
+\]
+
+For two ordinary points with $d\le6/5$, Lemma~\ref{short} bounds
+the sum in millionths by $2\cdot280$. For $d\ge6/5$ and $y\ge1$ the bound is
+$920(\sqrt2-1)+260<1030$. \phantomsection\label{def:d36}For $0\le y\le1$ put $r=\sqrt y$.
+Using $\sqrt{1+y}\le1+y/2$ gives the bound
+\begin{align*}
+ &920(1+r^2/2-r)+1040r(1-3r^2/5)\\
+ &\qquad=1022.816-1.92(r-0.6)-(288.8+624r)(r-0.6)^2<1030 .
+\end{align*}
+
+For a mixed pair there are at most three terms, one gap attempt at
+the ordinary point and a double-coverage attempt at each point.
+For $d\le6/5$ use $3\cdot280<880$. For $6/5\le d\le1.94$ we have
+$y\ge2$, giving $920(\sqrt3-\sqrt2)+2\cdot260<880$.
+For $d>1.94$, we have $d^2>1+b$, so $C_z<C_1$ for $z>1$ in our
+range. A gap attempt can only lose the marked point. Such a loss
+never creates a defect at a mark, so only the two double-coverage
+terms remain. Each is below $440$ by Proposition~\ref{pair}.
+Finally an ordered pair of marks has only one double-coverage term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{few} and the collinear case it suffices to consider four
+marked points. By linearity of expectation, \eqref{probs} and
+Proposition~\ref{joint},
+\begin{align*}
+ \E(2M-T+B)
+ &< 2k(0.05410)+(k+4)(0.01796)-k(0.02533)\\
+ &\qquad {}+\frac{1030k(k-1)+880\cdot4k+440\cdot12}{10^6}\\
+ &=\begin{cases}
+ 1.85867 & (k=15),\\
+ 1.99392 & (k=16).
+ \end{cases}
+\end{align*}
+Both bounds are below two, which proves the theorem by
+Lemma~\ref{charge}.
+\end{proof}
+
+\begin{corollary}
+Given four marked isolatable points, one random placement followed by
+at most one radial move and completion at the marks succeeds with
+probability greater than $0.070665$ for nineteen points and greater
+than $0.00304$ for twenty points.
+\end{corollary}
+\begin{proof}
+Accept a placement with no defects or with a sole defect admitting
+an unblocked attempt. On rejection $2M-T+B\ge2$ by the same cases as
+in Lemma~\ref{charge}. This cost is always nonnegative, so rejection
+has probability at most half the expected cost.
+\end{proof}
+
+\section{Open problems}
+Can one guarantee an exact cover for twenty-one points? The same upper bounds with seventeen ordinary points give $2.13123$ in place of a number below two. A possible improvement would exploit restrictions on the number of pairs with separation close to two. What is the least size of a set admitting no exact cover?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/bounds.py} are available at \url{https://github.com/yspennstate/twenty-point-disk-cover}. No data set is used. The program checks numerical inequalities by rational arithmetic. All constants are specified in the proof. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude (Anthropic) revised the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BN}
+S. Bundo and T. Nakai,
+\emph{Improved Bounds for Two Unit Disk Covering Problems},
+arXiv:2612.13642v1 (2026), Theorems 2 and 4.
+\bibitem{CKR}
+J. H. Chun, C. Kipp and S. Roch,
+\emph{On exact covering with unit disks},
+Computational Geometry \textbf{129} (2025), 102193.
+Preprint arXiv:2401.15821v1, Theorem 1.2 and Lemmas 2.5--2.7.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$\sigma,\hat\sigma$ & Guaranteed sizes for disjoint covers and exact covers, respectively. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$D(c),c,\R^2$ & Open unit disk, its center and the Euclidean plane. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$P$ & Finite set of points to be covered. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$p$ & An isolatable point admits a disk meeting the set only there. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$P$ & Marked points may be missed initially, ordinary points require exactly one hit. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$p$ & Interior point of the triangular hull. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$c(t),t,\tau,q$ & Path of centers, time, first entry infimum and a point of the set. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$R,v_1,v_2,v_3$ & Circumradius and vertices relative to the circumcenter. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$H$ & Orthocenter of the acute triangle. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$n,m$ & Outward unit normal and supporting line offset. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$s$ & Outer tangency coordinate along the normal. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$k$ & Number of ordinary points. & \hyperref[sec:s1948]{\S\ref*{sec:s1948}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$h,a,b,A$ & Move scale, half-spacing, outer radius and fundamental area. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$\Lambda$ & Triangular lattice. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$L,R_\theta,\theta,V$ & Random lattice, rotation, uniform angle and uniform translation in a cell. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$M,T$ & Defect count and number of available attempts. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$c,p,z,u$ & Chosen center, point being repaired, radial distance and unit direction. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$\varepsilon$ & Small positive adjustment into the open disk. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+$B,q$ & Ordered blocking count and point newly made defective. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d19]{p.~\pageref*{def:d19}}}\\[4pt]
+$f,\E$ & Integrand in the tiling formula and expectation. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d20]{p.~\pageref*{def:d20}}}\\[4pt]
+$\gamma(z)$ & Half-angle for a closer lattice neighbor. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d21]{p.~\pageref*{def:d21}}}\\[4pt]
+$r,F(r)$ & Test radius and area for the nearest distance event. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d22]{p.~\pageref*{def:d22}}}\\[4pt]
+$Q,O,W$ & Probabilities of a gap, double coverage and a shallow gap. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d23]{p.~\pageref*{def:d23}}}\\[4pt]
+$w_G,w_O$ & Unconditional radial densities of the two attempts. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d24]{p.~\pageref*{def:d24}}}\\[4pt]
+$p,q,d$ & Attempted point, potential blocker and separation. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d25]{p.~\pageref*{def:d25}}}\\[4pt]
+$\beta,C_z,C_1$ & Direction angle and cosine thresholds before and after a move. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d26]{p.~\pageref*{def:d26}}}\\[4pt]
+$x$ & Distance from the second point to the original center. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d27]{p.~\pageref*{def:d27}}}\\[4pt]
+$I,J$ & Arcs giving a closer neighbor at the two points. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d28]{p.~\pageref*{def:d28}}}\\[4pt]
+$\delta$ & Angular distance between the arc centers modulo a sixth turn. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d29]{p.~\pageref*{def:d29}}}\\[4pt]
+$\psi$ & Angle subtended by the pair at the center. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d30]{p.~\pageref*{def:d30}}}\\[4pt]
+$\alpha(z)$ & Half-angle for disk membership at the second point. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d31]{p.~\pageref*{def:d31}}}\\[4pt]
+$K,e,t,s$ & Derivative bound, separation deficit and two radial offsets. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d32]{p.~\pageref*{def:d32}}}\\[4pt]
+$v$ & Auxiliary squared-distance difference in the derivative estimate. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d33]{p.~\pageref*{def:d33}}}\\[4pt]
+$y,r$ & Scaled deficit and scaled integration variable. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d34]{p.~\pageref*{def:d34}}}\\[4pt]
+$C,\Phi(y),v$ & Overlap coefficient in millionths, normalized integral and dummy variable. & \hyperref[sec:s17980]{\S\ref*{sec:s17980}} & \mbox{\hyperref[def:d35]{p.~\pageref*{def:d35}}}\\[4pt]
+$r$ & Square root of the scaled deficit for the joint bound. & \hyperref[sec:s17980]{\S\ref*{sec:s17980}} & \mbox{\hyperref[def:d36]{p.~\pageref*{def:d36}}}\\[4pt]
+$i,j$ & Integer coefficients in the lattice basis. & \hyperref[sec:s6133]{\S\ref*{sec:s6133}} & \mbox{\hyperref[def:d37]{p.~\pageref*{def:d37}}}\\[4pt]
+$y_+$ & Positive part of a real number. & \hyperref[sec:s11071]{\S\ref*{sec:s11071}} & \mbox{\hyperref[def:d38]{p.~\pageref*{def:d38}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
